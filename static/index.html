@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111318" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>CruceLab</title>
+  <style>
+    :root {
+      --bg: #111318;
+      --card: #1b1f27;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --pass: #374151;
+      --border: #2a303c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 48px;
+    }
+    header {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .brand { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.3px; }
+    .badge {
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card, .panel {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      margin-top: 16px;
+    }
+    .card { margin-top: 0; }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .titulo { font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; }
+    .bio { font-size: 1rem; line-height: 1.5; color: #d1d5db; margin-bottom: 22px; }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    button, a.btn-link {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    .btn-pass { background: var(--pass); }
+    .btn-like { background: var(--accent); color: #06281e; }
+    .btn-reset, .btn-secondary {
+      width: 100%;
+      margin-top: 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 10px;
+    }
+    .panel h2 { font-size: 1rem; margin-bottom: 10px; }
+    .sub-copy { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.85rem; color: #d1d5db; margin-bottom: 5px; }
+    .field input, .field textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .field textarea { min-height: 72px; resize: vertical; }
+    .tg-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+    .tg-box.active { display: block; }
+    .tg-code {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #a7f3d0;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+    .code-num {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #ffffff;
+      display: block;
+      margin: 6px 0;
+    }
+    .msg { margin-top: 10px; font-size: 0.88rem; line-height: 1.4; }
+    .msg-ok { color: var(--accent); }
+    .msg-err { color: #f87171; }
+    .lista { list-style: none; font-size: 0.92rem; }
+    .lista li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .lista li:last-child { border-bottom: none; }
+    .pill-ok {
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .pill-pending {
+      font-size: 0.72rem;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .empty { color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">⚡ CruceLab</div>
+    <div class="badge" id="storageBadge">SQLite + Bot</div>
+  </header>
+
+  <main class="card" id="cardContainer"></main>
+
+  <section class="panel">
+    <h2>Solicitar acceso y verificar en Telegram</h2>
+    <p class="sub-copy">Completá tus datos y vinculá tu cuenta con el bot de Telegram para verificación y control.</p>
+    <form id="subForm">
+      <div class="field">
+        <label for="subNombre">Nombre</label>
+        <input id="subNombre" name="nombre" type="text" placeholder="Ej. Lucía" required />
+      </div>
+      <div class="field">
+        <label for="subEdad">Edad (18+)</label>
+        <input id="subEdad" name="edad" type="number" min="18" max="110" placeholder="Ej. 34" required />
+      </div>
+      <div class="field">
+        <label for="subContacto">Correo, móvil o @usuario de referencia</label>
+        <input id="subContacto" name="contacto" type="text" placeholder="Ej. @usuario o correo@ejemplo.com" required />
+      </div>
+      <div class="field">
+        <label for="subBio">Presentación breve</label>
+        <textarea id="subBio" name="bio" placeholder="¿Qué planes o charlas te gustan?" required></textarea>
+      </div>
+      <button type="submit" class="btn-like" style="width:100%">Generar código para Telegram</button>
+      <div id="subMsg" class="msg"></div>
+    </form>
+
+    <div id="tgBox" class="tg-box">
+      <div id="tgInfo" class="tg-code"></div>
+      <a id="tgLink" class="btn-like btn-link" style="width:100%" target="_blank" rel="noopener">Abrir bot en Telegram</a>
+      <button type="button" id="btnRefresh" class="btn-secondary">Actualizar estado</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Tus me gusta guardados</h2>
+    <ul class="lista" id="likesList"></ul>
+  </section>
+
+  <section class="panel">
+    <h2>Comunidad (<span id="subsCount">0</span>)</h2>
+    <ul class="lista" id="subsList"></ul>
+  </section>
+
+  <script>
+    let perfiles = [];
+    let indice = 0;
+    let likes = [];
+    let suscriptores = [];
+
+    function renderLikes() {
+      const ul = document.getElementById("likesList");
+      if (!likes.length) {
+        ul.innerHTML = '<li class="empty">Todavía no hay perfiles con Me gusta guardados.</li>';
+        return;
+      }
+      ul.innerHTML = likes.map(p => `<li>💚 ${p.titulo}</li>`).join("");
+    }
+
+    function renderSuscriptores() {
+      document.getElementById("subsCount").textContent = suscriptores.length;
+      const ul = document.getElementById("subsList");
+      if (!suscriptores.length) {
+        ul.innerHTML = '<li class="empty">Todavía no hay usuarios registrados.</li>';
+        return;
+      }
+      ul.innerHTML = suscriptores.map(s => {
+        const activa = s.verificado && s.aprobado && s.estado === "activo";
+        const estadoBadge = activa
+          ? '<span class="pill-ok">Activo</span>'
+          : `<span class="pill-pending">${s.estado || "Pendiente"}</span>`;
+        return `<li>✨ <strong>${s.nombre}, ${s.edad}</strong>${estadoBadge}<br><span style="color:#d1d5db">${s.bio}</span></li>`;
+      }).join("");
+    }
+
+    async function cargarEstado() {
+      const resp = await fetch("/api/estado");
+      const data = await resp.json();
+      perfiles = data.perfiles || [];
+      likes = data.likes || [];
+      suscriptores = data.suscriptores || [];
+      indice = 0;
+      renderCard();
+      renderLikes();
+      renderSuscriptores();
+    }
+
+    async function votar(accion) {
+      if (indice >= perfiles.length) return;
+      const actual = perfiles[indice];
+      const resp = await fetch("/api/votar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ perfil_id: actual.id, accion })
+      });
+      const data = await resp.json();
+      if (data.ok) {
+        likes = data.likes || [];
+        renderLikes();
+      }
+      indice += 1;
+      renderCard();
+    }
+
+    async function reiniciar() {
+      const resp = await fetch("/api/reset", { method: "POST" });
+      const data = await resp.json();
+      if (data.ok) {
+        likes = [];
+        indice = 0;
+        renderLikes();
+        renderCard();
+      }
+    }
+
+    function renderCard() {
+      const box = document.getElementById("cardContainer");
+      if (indice >= perfiles.length) {
+        box.innerHTML = `
+          <div class="tag">FIN DE LA RONDA</div>
+          <div class="titulo">No hay más perfiles por ahora</div>
+          <p class="bio">Podés reiniciar la ronda o esperar nuevas cuentas verificadas.</p>
+          <button class="btn-like" style="width:100%" onclick="reiniciar()">Reiniciar ronda</button>
+        `;
+        return;
+      }
+      const p = perfiles[indice];
+      box.innerHTML = `
+        <div class="tag">PERFIL ${indice + 1} DE ${perfiles.length}</div>
+        <div class="titulo">${p.titulo}</div>
+        <p class="bio">${p.bio}</p>
+        <div class="actions">
+          <button class="btn-pass" onclick="votar('pass')">⏭ Pasar</button>
+          <button class="btn-like" onclick="votar('like')">💚 Me gusta</button>
+        </div>
+        <button class="btn-reset" onclick="reiniciar()">Reiniciar ronda</button>
+      `;
+    }
+
+    document.getElementById("subForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("subMsg");
+      const tgBox = document.getElementById("tgBox");
+      const tgInfo = document.getElementById("tgInfo");
+      const tgLink = document.getElementById("tgLink");
+      msg.textContent = "";
+      msg.className = "msg";
+
+      const nombre = document.getElementById("subNombre").value.trim();
+      const edad = Number(document.getElementById("subEdad").value);
+      const contacto = document.getElementById("subContacto").value.trim();
+      const bio = document.getElementById("subBio").value.trim();
+
+      const resp = await fetch("/api/solicitar-acceso", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre, edad, contacto, bio })
+      });
+      const data = await resp.json();
+      if (!data.ok) {
+        msg.textContent = data.error || "No se pudo generar el código.";
+        msg.classList.add("msg-err");
+        return;
+      }
+
+      suscriptores = data.suscriptores || [];
+      renderSuscriptores();
+      tgBox.classList.add("active");
+
+      tgInfo.innerHTML = `
+        Solicitud #${data.usuario_id} registrada. Enviá este código al bot de Telegram:
+        <span class="code-num">${data.codigo_vinculo}</span>
+        ${data.bot_username ? `Bot: @${data.bot_username}` : "Configurá BOT_USERNAME en el servidor para enlace directo."}
+      `;
+
+      if (data.deep_link) {
+        tgLink.href = data.deep_link;
+        tgLink.style.display = "inline-block";
+      } else {
+        tgLink.style.display = "none";
+      }
+
+      msg.textContent = "Listo: completá la verificación en Telegram.";
+      msg.classList.add("msg-ok");
+    });
+
+    document.getElementById("btnRefresh").addEventListener("click", cargarEstado);
+
+    cargarEstado();
+  </script>
+</body>
+</html>

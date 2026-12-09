@@ -1,0 +1,14 @@
+[
+  {
+    "user_id": 0,
+    "perfil_id": "valeria",
+    "accion": "like",
+    "ts": 1796829933
+  },
+  {
+    "user_id": 0,
+    "perfil_id": "martin",
+    "accion": "pass",
+    "ts": 1796829934
+  }
+]
